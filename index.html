@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden AI – Your Plant Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-texture"></div>
+    <div class="container">
+
+        <!-- CHAT PANEL -->
+        <div class="chat-panel">
+            <div class="header">
+                <div class="logo">
+                    <div class="logo-icon">🌿</div>
+                    <div>
+                        <span class="logo-text">Garden<em>AI</em></span>
+                        <span class="logo-sub">Your Plant Companion</span>
+                    </div>
+                </div>
+                <button class="settings-toggle" id="settingsToggle" title="Settings">⚙</button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message" data-animate>
+                    <span class="bot-avatar">🌱</span>
+                    <div class="message-bubble">
+                        Hello! I'm your <strong>Garden AI</strong> companion. Tell me what you're growing or what gardening help you need today!
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons" id="actionButtons">
+                <button onclick="quickAction('Watering Schedule')">💧 Watering Schedule</button>
+                <button onclick="quickAction('Plant Disease Help')">🍂 Diagnose Disease</button>
+                <button onclick="quickAction('Seasonal Planting Tips')">🌸 Seasonal Tips</button>
+                <button onclick="quickAction('Save This Project')">📋 Save Project</button>
+            </div>
+
+            <div class="message-input">
+                <input type="text" id="userInput" placeholder="Ask about plants, soil, pests, seasons…" autocomplete="off">
+                <button class="send-button" id="sendBtn" onclick="sendMessage()">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- SETTINGS PANEL -->
+        <div class="settings-panel" id="settingsPanel">
+            <div class="header">
+                <span class="settings-title">⚙ Settings</span>
+                <button class="close-button" id="closeSettings">✕</button>
+            </div>
+
+            <div class="settings-options">
+                <p class="settings-section-label">Preferences</p>
+
+                <div class="setting-item">
+                    <span>Plant Reminders</span>
+                    <label class="switch">
+                        <input type="checkbox" checked id="reminders">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <span>Disease Alerts</span>
+                    <label class="switch">
+                        <input type="checkbox" checked id="diseaseAlerts">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <span>Seasonal Suggestions</span>
+                    <label class="switch">
+                        <input type="checkbox" checked id="seasonal">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <span>Use Metric Units</span>
+                    <label class="switch">
+                        <input type="checkbox" id="metric">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <span>Dark Mode</span>
+                    <label class="switch">
+                        <input type="checkbox" id="darkMode">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <p class="settings-section-label" style="margin-top:28px;">Your Garden</p>
+                <div class="garden-profile">
+                    <label>Garden Type</label>
+                    <select id="gardenType">
+                        <option>🪴 Container / Balcony</option>
+                        <option>🏡 Backyard Garden</option>
+                        <option>🌾 Raised Beds</option>
+                        <option>🏗️ Greenhouse</option>
+                        <option>🌲 Large Orchard</option>
+                    </select>
+                    <label>Climate Zone</label>
+                    <select id="climateZone">
+                        <option>Tropical 🌴</option>
+                        <option>Subtropical 🌞</option>
+                        <option>Temperate 🍁</option>
+                        <option>Arid / Desert 🌵</option>
+                        <option>Cold / Alpine ❄️</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="clear-chat-button" onclick="clearChat()">🗑 Clear Chat History</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
